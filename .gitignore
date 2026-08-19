@@ -1,0 +1,33 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.python-version
+*.egg-info/
+
+# Entorno y secretos
+.env
+.env.*
+
+# Modelos y assets pesados (descargados, no versionados)
+models/
+assets/
+*.onnx
+*.bin
+
+# Audio generado
+*.wav
+*.mp3
+
+# opencode
+.opencode/node_modules/
+node_modules/
+package.json
+package-lock.json
+bun.lock
+
+# Editores
+.vscode/
+.idea/
+*.swp
