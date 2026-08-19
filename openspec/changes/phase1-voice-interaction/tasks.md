@@ -1,15 +1,15 @@
 ## 1. Repo Bootstrap
 
-- [ ] 1.1 Initialize `git` repository at repo root and create `.gitignore` (venv, __pycache__, models/, assets/, *.wav, .env, .python-version, .opencode/node_modules), then commit docs + openspec + frozen prototipe as the initial commit
-- [ ] 1.2 Move `prototipe/models/faster-whisper-base` → `models/` and `prototipe/assets/*.onnx` + `*.bin` → `assets/` at repo root (gitignored)
-- [ ] 1.3 Create uv project at root (`uv init --package`, Python 3.12), pin `pyproject.toml` to cached versions (faster-whisper==1.2.1, kokoro-onnx==0.5.0, onnxruntime==1.28.0, sounddevice==0.5.6, soundfile==0.14.0, numpy==2.5.1, ctranslate2==4.8.1), run `uv sync --offline`, and verify `kokoro_onnx` + `faster_whisper` import in the new venv
+- [x] 1.1 Initialize `git` repository at repo root and create `.gitignore` (venv, __pycache__, models/, assets/, *.wav, .env, .python-version, .opencode/node_modules), then commit docs + openspec + frozen prototipe as the initial commit
+- [x] 1.2 Move `prototipe/models/faster-whisper-base` → `models/` and `prototipe/assets/*.onnx` + `*.bin` → `assets/` at repo root (gitignored)
+- [x] 1.3 Create uv project at root (`uv init --package`, Python 3.12), pin `pyproject.toml` to cached versions (faster-whisper==1.2.1, kokoro-onnx==0.5.0, onnxruntime==1.28.0, sounddevice==0.5.6, soundfile==0.14.0, numpy==2.5.1, ctranslate2==4.8.1), run `uv sync --offline`, and verify `kokoro_onnx` + `faster_whisper` import in the new venv
 
 ## 2. Domain Layer (pure logic)
 
-- [ ] 2.1 Define protocols `VAD`, `STT`, `TTS`, `WakeWordEngine`, plus `VoiceInput` and `WakeWordType` (REMOVED / ACTIVATION_ONLY / ACTIVATION_WITH_INPUT) in `src/luna/domain/`
-- [ ] 2.2 Implement `normalizer.py` (lowercase, strip punctuation, collapse whitespace) with unittest coverage
-- [ ] 2.3 Implement `matching.py` (Levenshtein ≤1 + pure-Python metaphone-style phonetic match) with unittest coverage
-- [ ] 2.4 Implement `router.py` — `Intent`, matchers, handlers (GREETING, TIME, DATE, ECHO, FALLBACK), `Response`; injectable clock for TIME/DATE — with unittest coverage (no wall-clock dependence)
+- [x] 2.1 Define protocols `VAD`, `STT`, `TTS`, `WakeWordEngine`, plus `VoiceInput` and `WakeWordType` (REMOVED / ACTIVATION_ONLY / ACTIVATION_WITH_INPUT) in `src/luna/domain/`
+- [x] 2.2 Implement `normalizer.py` (lowercase, strip punctuation, collapse whitespace) with unittest coverage
+- [x] 2.3 Implement `matching.py` (Levenshtein ≤1 + pure-Python metaphone-style phonetic match) with unittest coverage
+- [x] 2.4 Implement `router.py` — `Intent`, matchers, handlers (GREETING, TIME, DATE, ECHO, FALLBACK), `Response`; injectable clock for TIME/DATE — with unittest coverage (no wall-clock dependence)
 
 ## 3. Voice Layer (implementations)
 
