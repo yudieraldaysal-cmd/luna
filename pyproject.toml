@@ -1,0 +1,25 @@
+[project]
+name = "luna"
+version = "0.1.0"
+description = "Luna — personal digital assistant. Phase 1: end-to-end voice interaction (offline)."
+readme = "README.md"
+authors = [
+    { name = "yudier alday salgado", email = "yudieraldaysal@gmail.com" }
+]
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "faster-whisper==1.2.1",
+    "kokoro-onnx==0.5.0",
+    "onnxruntime==1.28.0",
+    "sounddevice==0.5.6",
+    "soundfile==0.14.0",
+    "numpy==2.5.1",
+    "ctranslate2==4.8.1",
+]
+
+[project.scripts]
+luna = "luna.cli.main:main"
+
+[build-system]
+requires = ["uv_build>=0.11.21,<0.12.0"]
+build-backend = "uv_build"
