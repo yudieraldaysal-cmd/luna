@@ -17,5 +17,11 @@ class WhisperSTT(STT):
 
     def transcribe(self, audio: np.ndarray) -> Transcription:
         segments, info = self._model.transcribe(audio, beam_size=5)
-        text = "".join(segment.text for segment in segments).strip()
-        return Transcription(text=text, confidence=float(info.avg_logprob))
+        text_parts: list[str] = []
+        log_probs: list[float] = []
+        for segment in segments:
+            text_parts.append(segment.text)
+            log_probs.append(float(segment.avg_logprob))
+        text = "".join(text_parts).strip()
+        confidence = float(np.mean(log_probs)) if log_probs else float(info.language_probability)
+        return Transcription(text=text, confidence=confidence)

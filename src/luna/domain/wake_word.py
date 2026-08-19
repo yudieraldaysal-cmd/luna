@@ -21,6 +21,10 @@ class WakeWordResult:
     type: WakeWordType
     remaining_text: str = ""
 
+    @property
+    def wake_word_detected(self) -> bool:
+        return self.type is not WakeWordType.REMOVED
+
 class WakeWordEngine(Protocol):
     """Classifies a transcript and strips the wake word from it."""
 

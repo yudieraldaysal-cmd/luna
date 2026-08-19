@@ -20,8 +20,8 @@
 
 ## 4. Application + CLI
 
-- [ ] 4.1 Implement `app/voice_loop.py` — the state machine (WAIT / RECAPTURE) wiring VAD → STT → classify → router → TTS, including the one-shot path and the "Yes?" prompt path
-- [ ] 4.2 Implement `src/luna/cli/main.py` and package entry point (`luna` command, config from `config.py`) that starts the voice loop
+- [x] 4.1 Implement `app/voice_loop.py` — the state machine (WAIT / RECAPTURE) wiring VAD → STT → classify → router → TTS, including the one-shot path and the "Yes?" prompt path
+- [x] 4.2 Implement `src/luna/cli/main.py` and package entry point (`luna` command, config from `config.py`) that starts the voice loop
 
 ## 5. Validation
 
