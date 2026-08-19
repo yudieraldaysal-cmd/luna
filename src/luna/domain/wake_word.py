@@ -24,6 +24,6 @@ class WakeWordResult:
 class WakeWordEngine(Protocol):
     """Classifies a transcript and strips the wake word from it."""
 
-    def analyze(self, transcript: str) -> WakeWordResult:
+    def analyze(self, transcript: str, confidence: float = 0.0) -> WakeWordResult:
         """Return the classification and the command text left after the wake word."""
         ...

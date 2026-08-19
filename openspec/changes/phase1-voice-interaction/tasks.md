@@ -13,10 +13,10 @@
 
 ## 3. Voice Layer (implementations)
 
-- [ ] 3.1 Port EnergyVAD from prototipe into `src/luna/voice/energy_vad.py` with synthetic-audio unit tests (no mic) covering detect, silence-end, and pre-buffer
-- [ ] 3.2 Implement `whisper_stt.py` wrapping Faster-Whisper (`transcribe` from numpy audio → transcript)
-- [ ] 3.3 Implement `kokoro_tts.py` — Kokoro synthesis with `af_heart` + `sounddevice` playback to the default output (with 24 kHz → device-rate numpy fallback)
-- [ ] 3.4 Implement `wake_whisper.py` — hardened `WakeWordEngine` over a transcript: normalization → non-Latin rejection → position-aware match → exact/fuzzy/phonetic match → confidence gate returning `WakeWordType` + extracted `remaining_text`
+- [x] 3.1 Port EnergyVAD from prototipe into `src/luna/voice/energy_vad.py` with synthetic-audio unit tests (no mic) covering detect, silence-end, and pre-buffer
+- [x] 3.2 Implement `whisper_stt.py` wrapping Faster-Whisper (`transcribe` from numpy audio → transcript)
+- [x] 3.3 Implement `kokoro_tts.py` — Kokoro synthesis with `af_heart` + `sounddevice` playback to the default output (with 24 kHz → device-rate numpy fallback)
+- [x] 3.4 Implement `wake_whisper.py` — hardened `WakeWordEngine` over a transcript: normalization → non-Latin rejection → position-aware match → exact/fuzzy/phonetic match → confidence gate returning `WakeWordType` + extracted `remaining_text`
 
 ## 4. Application + CLI
 

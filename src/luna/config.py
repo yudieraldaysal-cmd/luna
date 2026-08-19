@@ -1,0 +1,27 @@
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parents[2]
+
+MODELS_DIR = BASE_DIR / "models"
+ASSETS_DIR = BASE_DIR / "assets"
+
+WHISPER_MODEL_PATH = MODELS_DIR / "faster-whisper-base"
+KOKORO_MODEL_PATH = ASSETS_DIR / "kokoro-v1.0.onnx"
+KOKORO_VOICES_PATH = ASSETS_DIR / "voices-v1.0.bin"
+KOKORO_VOICE = "af_heart"
+KOKORO_LANG = "en-us"
+
+SAMPLE_RATE = 16000
+BLOCK_SIZE = 512
+
+VAD_THRESHOLD = 0.035
+VAD_MIN_SPEECH_MS = 150
+VAD_SILENCE_DURATION_MS = 1500
+VAD_PRE_BUFFER_MS = 400
+
+WAKE_WORD = "luna"
+WAKE_CONFIDENCE_THRESHOLD = -0.7
+
+PROMPT_TEXT = "Yes?"
+
+DEVICE = None
