@@ -1,14 +1,28 @@
+import unicodedata
+
 from luna import config
-from luna.domain.matching import fuzzy_equals, phonetically_equivalent
+from luna.domain.matching import fuzzy_equals, phonetically_equivalent, transliterate
 from luna.domain.normalizer import words
 from luna.domain.wake_word import WakeWordEngine, WakeWordResult, WakeWordType
+
+
+def _is_transliterable(text: str) -> bool:
+    """True when every letter is Latin (with diacritics) or Cyrillic (mappable to Latin)."""
+    for char in text:
+        if char.isalpha() and not char.isascii():
+            name = unicodedata.name(char, "")
+            if not (name.startswith("CYRILLIC") or name.startswith("LATIN")):
+                return False
+    return True
 
 
 class WhisperWakeWord(WakeWordEngine):
     """Classifies transcribed utterances against the wake word.
 
-    Robustness pipeline: confidence gate → non-Latin rejection →
-    position-aware exact/fuzzy/phonetic match.
+    Robustness pipeline: non-transliterable-script rejection → Cyrillic
+    transliteration → anywhere exact/fuzzy/phonetic match → command is the text
+    after the wake word → confidence gate applied only when a command would be
+    routed.
     """
 
     def __init__(
@@ -20,33 +34,30 @@ class WhisperWakeWord(WakeWordEngine):
         self._confidence_threshold = confidence_threshold
 
     def analyze(self, transcript: str, confidence: float = 0.0) -> WakeWordResult:
-        if confidence < self._confidence_threshold:
-            return WakeWordResult(WakeWordType.REMOVED)
         if not transcript or not transcript.strip():
             return WakeWordResult(WakeWordType.REMOVED)
-        if any(char.isalpha() and not char.isascii() for char in transcript):
+        if not _is_transliterable(transcript):
             return WakeWordResult(WakeWordType.REMOVED)
 
-        tokens = words(transcript)
-        if not tokens:
+        raw_tokens = words(transcript)
+        if not raw_tokens:
             return WakeWordResult(WakeWordType.REMOVED)
 
-        last_index = len(tokens) - 1
-        matched_index: int | None = None
-        if self._matches(tokens[0]):
-            matched_index = 0
-        elif self._matches(tokens[last_index]):
-            matched_index = last_index
+        latin_tokens = words(transliterate(transcript))
+        matched_index = next(
+            (index for index, token in enumerate(latin_tokens) if self._matches(token)),
+            None,
+        )
 
         if matched_index is None:
             return WakeWordResult(WakeWordType.REMOVED)
 
-        remaining = " ".join(
-            token for index, token in enumerate(tokens) if index != matched_index
-        ).strip()
+        remaining = " ".join(raw_tokens[matched_index + 1:]).strip()
 
         if not remaining:
             return WakeWordResult(WakeWordType.ACTIVATION_ONLY)
+        if confidence < self._confidence_threshold:
+            return WakeWordResult(WakeWordType.ACTIVATION_UNSURE, remaining_text=remaining)
         return WakeWordResult(WakeWordType.ACTIVATION_WITH_INPUT, remaining_text=remaining)
 
     def _matches(self, word: str) -> bool:

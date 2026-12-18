@@ -13,6 +13,13 @@ def _resample(audio: np.ndarray, source_rate: int, target_rate: int) -> np.ndarr
     return np.interp(target, source, audio)
 
 
+def _pad_tail(audio: np.ndarray, sample_rate: int, pad_ms: int = config.TTS_TAIL_PAD_MS) -> np.ndarray:
+    pad_samples = int(sample_rate * pad_ms / 1000)
+    if pad_samples <= 0:
+        return audio
+    return np.pad(audio, (0, pad_samples), mode="constant", constant_values=0)
+
+
 class KokoroTTS(TTS):
 
     def __init__(
@@ -43,7 +50,7 @@ class KokoroTTS(TTS):
 
     def _play(self, audio: np.ndarray, sample_rate: int) -> None:
         try:
-            sd.play(audio, sample_rate, device=self._device)
+            sd.play(_pad_tail(audio, sample_rate), sample_rate, device=self._device)
             sd.wait()
         except sd.PortAudioError:
             device_rate = int(
@@ -51,5 +58,6 @@ class KokoroTTS(TTS):
                     "default_samplerate"
                 ]
             )
-            sd.play(_resample(audio, sample_rate, device_rate), device_rate, device=self._device)
+            resampled = _resample(audio, sample_rate, device_rate)
+            sd.play(_pad_tail(resampled, device_rate), device_rate, device=self._device)
             sd.wait()

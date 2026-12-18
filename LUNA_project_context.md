@@ -998,7 +998,7 @@ Instead:
        ↓
     Wake Word              ✓
        ↓
-    Voice interaction      NEXT
+    Voice interaction      Check
        ↓
     LLM                    FUTURE
        ↓
@@ -1095,3 +1095,68 @@ and explicitly documented.
 **Current milestone: Phase 0 --- Voice Perception Prototype completed.**
 
 **Next milestone: Phase 1 --- End-to-End Voice Interaction.**
+
+-------------------------------------------------------------------------
+
+# 33. Already made
+
+Voice pipeline
+✓ Energy VAD
+✓ Faster-Whisper STT
+✓ Wake-word detection
+✓ Spanish normalization / matching
+✓ Kokoro TTS
+✓ End-to-end voice interaction
+
+Action system
+✓ Deterministic intent routing
+✓ Whitelisted ActionId
+✓ Controlled executor
+✓ Browser/web apps
+✓ Neovim
+✓ Terminal
+✓ File manager
+✓ Folder navigation
+✓ HOME-scoped folder access
+✓ Hidden directories excluded
+✓ Folder matching / resolution
+
+Safety
+✓ Destructive/admin operations blocked
+✓ No arbitrary shell execution
+✓ Action execution remains controlled
+
+--------------------------------------------------------------------------
+
+# 34. Current Stage
+
+Current stage:
+End-to-End Voice Interaction / controlled local interaction.
+
+Next architectural task:
+Interaction Modes.
+
+Planned modes:
+- BACKGROUND
+- FOREGROUND
+
+BACKGROUND:
+Luna requires the wake word to initiate interaction.
+
+FOREGROUND:
+After activation, Luna remains available for subsequent interactions
+without requiring the wake word again.
+
+Exiting FOREGROUND:
+The user explicitly says "descansa".
+
+Important:
+Foreground does not grant additional permissions.
+It only changes wake-word requirements.
+
+Not implemented yet:
+- timeout-based background transition
+- LLM reasoning
+- memory
+- learning
+- proactive behavior

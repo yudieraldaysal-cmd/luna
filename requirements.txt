@@ -6,3 +6,4 @@ sounddevice==0.5.6
 soundfile==0.14.0
 numpy==2.5.1
 ctranslate2==4.8.1
+llama-cpp-python==0.3.35

@@ -5,6 +5,7 @@ from luna.domain.matching import (
     levenshtein,
     phonetic_key,
     phonetically_equivalent,
+    transliterate,
 )
 
 
@@ -44,6 +45,29 @@ class MatchingTest(unittest.TestCase):
 
     def test_phonetic_rejects_distinct(self) -> None:
         self.assertFalse(phonetically_equivalent("luna", "mobile"))
+
+    def test_phonetic_rejects_function_words(self) -> None:
+        self.assertFalse(phonetically_equivalent("on", "luna"))
+        self.assertFalse(phonetically_equivalent("no", "luna"))
+        self.assertFalse(phonetically_equivalent("in", "luna"))
+
+    def test_phonetic_rejects_unrelated_skeleton(self) -> None:
+        self.assertFalse(phonetically_equivalent("look", "luna"))
+        self.assertFalse(phonetically_equivalent("come", "luna"))
+
+    def test_transliterate_maps_word(self) -> None:
+        self.assertEqual(transliterate("луна"), "luna")
+
+    def test_transliterate_mixed_case(self) -> None:
+        self.assertEqual(transliterate("Луна"), "luna")
+
+    def test_transliterate_multi_char_mappings(self) -> None:
+        self.assertEqual(transliterate("что"), "chto")
+        self.assertEqual(transliterate("привет"), "privet")
+
+    def test_transliterate_leaves_latin_and_combining_marks(self) -> None:
+        self.assertEqual(transliterate("lúna"), "lu\u0301na")
+        self.assertEqual(transliterate("hello"), "hello")
 
 
 if __name__ == "__main__":

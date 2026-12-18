@@ -5,6 +5,9 @@ __pycache__/
 *.py[cod]
 .python-version
 *.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # Entorno y secretos
 .env
@@ -12,20 +15,23 @@ __pycache__/
 
 # Modelos y assets pesados (descargados, no versionados)
 models/
-assets/
+assets/*
+!assets/personality/
+assets/personality/*
+!assets/personality/luna_base.toml
 *.onnx
 *.bin
+*.gguf
 
 # Audio generado
 *.wav
 *.mp3
 
-# opencode
-.opencode/node_modules/
+# Node
 node_modules/
-package.json
-package-lock.json
-bun.lock
+web/dist/
+*.tsbuildinfo
+.vite/
 
 # Editores
 .vscode/

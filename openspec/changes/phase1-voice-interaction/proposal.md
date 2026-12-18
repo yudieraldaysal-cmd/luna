@@ -8,7 +8,7 @@ Phase 0 validated the voice perception pipeline (microphone → VAD → STT → 
 - Add the **voice interaction loop**: a state machine (WAIT → capture → classify → respond → speak) that supports both one-shot commands ("Luna, what time is it?") and two-step activation ("Luna" → "Yes?" → command).
 - Add a **structured voice input model** (`VoiceInput`: raw_audio, transcript, wake_word_detected, remaining_text) produced by wake-word classification with three outcomes: `REMOVED`, `ACTIVATION_ONLY`, `ACTIVATION_WITH_INPUT`.
 - Add a **mini intent router** (deterministic, no LLM) with Level-0 informational intents (greeting, time, date, echo, fallback) — the seam where an LLM will later propose but the Kernel decides.
-- **Harden wake-word matching** offline: script rejection (non-Latin), position-aware matching, fuzzy (Levenshtein ≤1) and phonetic fallback, Whisper confidence gate. A dedicated acoustic detector (openWakeWord/Vosk) is explicitly deferred behind the `WakeWordEngine` interface.
+- **Harden wake-word matching** offline: Cyrillic-aware matching (transliterates the spoken "Luna" when Whisper renders it as "лу́на"), rejection of non-transliterable scripts, position-aware matching, fuzzy (Levenshtein ≤1) and phonetic fallback, and a confidence gate applied to command routing only. A dedicated acoustic detector (openWakeWord/Vosk) is explicitly deferred behind the `WakeWordEngine` interface.
 - Integrate **TTS playback** through the speaker (Kokoro stays with `af_heart`), completing the audio output path.
 - Repo hygiene: `git init`, `.gitignore`, move models/assets to repo root (`models/`, `assets/`).
 - Language of interaction for this phase: **English only** (Whisper may still transcribe multilingual text, but responses and wake match are English).

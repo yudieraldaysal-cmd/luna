@@ -9,7 +9,7 @@ FAKE_NOW = datetime(2026, 8, 19, 14, 5, 0)
 class RouterTest(unittest.TestCase):
 
     def setUp(self) -> None:
-        self.router = Router(clock=lambda: FAKE_NOW)
+        self.router = Router(clock=lambda: FAKE_NOW, lang="en")
 
     def test_greeting(self) -> None:
         response = self.router.respond("hello")
@@ -46,7 +46,7 @@ class RouterTest(unittest.TestCase):
         self.assertEqual(response.intent, Intent.FALLBACK)
 
     def test_time_uses_injected_clock(self) -> None:
-        router = Router(clock=lambda: datetime(1970, 1, 1, 0, 0, 0))
+        router = Router(clock=lambda: datetime(1970, 1, 1, 0, 0, 0), lang="en")
         response = router.respond("time")
         self.assertIn("12:00 AM", response.text)
 
